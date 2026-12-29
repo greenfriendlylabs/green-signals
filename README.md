@@ -1,140 +1,100 @@
+![GreenSignals: trade what happens next](images/banner.png)
+
 # GreenSignals
 
-A decentralized prediction market platform built on the **Terra Classic (LUNC)** blockchain. GreenSignals lets you create and trade on binary YES/NO prediction markets, powered by LMSR (Logarithmic Market Scoring Rule) pricing and secured by CosmWasm smart contracts - all from a browser-based interface using the Keplr wallet extension.
+Yes/No prediction markets on Terra Classic (LUNC).
+**The price is the crowd's odds. A winning share pays 1 LUNC.**
 
----
+**Open:** https://signals.greenfriendlylabs.com/
 
-## Features at a Glance
+> **21+ only. You can lose everything you stake.** GreenSignals is not available to residents of the United
+> States, the United Kingdom, Germany, France, Australia, Singapore or any other place where it is restricted.
 
-- **Browse Markets** - Discover open, resolved, and cancelled prediction markets across 11 categories
-- **Trade Shares** - Buy and sell YES/NO shares with LMSR-based dynamic pricing
-- **Create Markets** - Launch your own binary prediction market with a title, category, and resolution date
-- **Portfolio** - Track all your open positions and claimable winnings
-- **Payout Distribution** - See the full ranked payout table for resolved markets
-- **Keplr Integration** - One-click wallet connect with auto chain suggestion for Columbus-5
-- **Category Filters** - Filter markets by topic: Politics, Crypto, Sports, Finance, and more
+This repository holds information about GreenSignals. The source code is not published.
+The screenshots show example markets.
 
----
+![The home page with the top market](images/home.png)
 
-## Pages
+## Getting started
 
-### Home
-Market discovery and browsing:
-- Grid of market cards showing title, category, probability bar, volume, and status
-- Filter by category pill or search by keyword
-- Pagination with "Load more" support
-- Links to individual market detail pages
+1. **Look around.** Browsing is free and needs no wallet.
+2. **Install [Keplr](https://www.keplr.app/)** and have some LUNC in your wallet.
+3. Click **Connect Keplr**. Terra Classic is added to Keplr for you.
+4. To buy or to create a market, get the **30 day pass** and accept the terms.
+5. Pick **Yes** or **No**, type an amount, check payout and fees, and sign.
 
-### Market Detail
-Full trading interface for a single market:
-- Live YES/NO probability bar powered by on-chain LMSR state
-- Trade panel - buy or sell YES/NO shares, with estimated cost/return shown before signing
-- Fee breakdown (1% on buys and sells)
-- Resolved markets show the DistributionTable: ranked winner/loser payout list with "Load more" pagination
-- Claimed positions show a "Claimed" badge; winners highlighted
+## Trading
 
-### Create Market
-Form for launching a new prediction market:
-- Title, description, resolution date
-- Category selector (all 11 categories available)
-- Submits a transaction via Keplr
+![A market with the trade panel](images/market.png)
 
-### Portfolio
-Personal position overview:
-- Lists all markets where the connected wallet holds shares
-- Shows YES shares, NO shares, current value, and claimable amount (net of 0.25% claim fee)
-- One-click claim winnings and refund position actions
+- A price of 34¢ means the market sees about a 34 % chance.
+- An automated market maker (LMSR) always quotes a price, so you do not wait for another trader.
+- You can sell at any time before trading closes.
+- Before you sign you see what you would receive, the fees, the chain tax and your slippage limit.
 
----
+## Your own market
 
-## Smart Contract
+![The create page](images/create.png)
 
-A single CosmWasm contract handles all on-chain prediction market logic.
+Write a question, say exactly what counts, add the source that will settle it and choose when trading
+closes. You deposit the liquidity (from about 693 LUNC). That is the most you can lose; what is not needed
+to pay winners comes back after the result. You earn your creator fee, up to 2 %, on every trade.
 
-**Pricing model:** LMSR (Logarithmic Market Scoring Rule) - continuous AMM pricing for binary YES/NO shares.
+## Ideas
 
-### Fee Structure
+![Headlines to start from](images/ideas.png)
 
-| Action | Fee | Recipient |
-|---|---|---|
-| BuyShares | 1% of collateral sent | Protocol fee accumulator |
-| SellShares | 1% of gross return | Protocol fee accumulator |
-| ClaimWinnings | 0.25% of gross payout | Protocol fee accumulator |
+The Ideas page lists recent headlines by category. One click takes headline and link into the create form.
+You write the question and the rules.
 
----
+## How results are decided
 
-## Tech Stack
+![A market waiting for its result](images/result.png)
 
-| Layer | Technology |
+1. After trading closes, a result is **proposed** with a bond. The creator goes first for 24 hours, then anyone can.
+2. For **24 hours** anyone can **dispute** it with an equal bond.
+3. Without a dispute the result becomes final.
+4. A disputed market is **decided by the administrator** within 7 days. The losing side loses its bond.
+5. If no decision or no proposal comes in time, the market is **voided** and stakes are refunded.
+
+The bond is 1,000 LUNC, or 10 % of the market's pool if that is more.
+
+## Costs
+
+| Item | Amount |
 |---|---|
-| Framework | React 19 + TypeScript |
-| Build tool | Vite 5 |
-| State management | Zustand 4 |
-| Routing | React Router 6 |
-| Blockchain client | CosmJS 0.32 |
-| Wallet | Keplr browser extension |
-| HTTP client | Axios |
-| Charts / UI | Recharts, Lucide React |
-| Smart contracts | Rust / CosmWasm 1.5 |
-| Linting | ESLint |
+| 30 day pass | 1,000 LUNC, needed to buy and to create markets. Not refunded |
+| Trade fee | 1 % protocol fee plus the creator's fee of 0 to 2 % |
+| Claim fee | 0.25 % of winnings |
+| Chain burn tax | About 1.5 % of every payout from the contract |
+| Network fee | For every transaction you sign |
 
----
+Selling, claiming, proposing and disputing need no pass.
 
-## Market Categories
+A referral link gives its owner 20 % of the protocol fee of the trades made through it.
 
-| Key | Label |
-|---|---|
-| sustainability | Sustainability |
-| politics | Politics |
-| crypto | Crypto |
-| sports | Sports |
-| finance | Finance |
-| geopolitics | Geopolitics |
-| tech | Tech |
-| culture | Culture |
-| elections | Elections |
-| economy | Economy |
-| weather | Weather |
+## Know the risks
 
----
+- **You can lose 100 % of what you stake.** There is no insurer and no guarantee fund.
+- **Software bugs** can cause permanent loss. Transactions cannot be reversed.
+- **The administrator** decides disputed results, can pause new markets and buying, can void open markets
+  and can replace the contract code. A replacement could move any money held by the contract.
+- **A wrong proposal that nobody disputes becomes final.** Check the markets you hold.
+- **Information is not equal.** Someone may know the outcome before trading closes.
 
-## Network
+## Contract (columbus-5)
 
-| Network | Chain ID | LCD Endpoint | RPC Endpoint |
-|---|---|---|---|
-| Mainnet (Columbus-5) | columbus-5 | terra-classic-lcd.publicnode.com | terra-classic-rpc.publicnode.com |
+`terra176ykqvsuccaqsn8l3mqjnq6x7zkkrqrqxcxzz78drm58jmfe6yqq2ptu77`
 
-**Deployed contract address:**
-```
-terra1z53x88dh2s6sj9uvknwpmhd9scs9tczhkne5emnwu9kflrdpmyfqg3rnwr
-```
+**The earlier version of GreenSignals is superseded. Do not send money to any other address.** Open claims
+from it are under **v1 claims** at the bottom of the website.
 
----
+## Something is broken
 
-## Donations & Support
+[Open an issue](https://github.com/greenfriendlylabs/green-signals/issues) and say what you did and what
+happened. **Never post your recovery phrase or private key, and give it to nobody who asks for it.**
 
-Want to support the sustainability of **GreenSignals**?
+## Links
 
-Donate LUNC to:
-```
-terra1l9q4guus5vjxl84d5qea068vcen32l04jmc55w
-```
-
----
-
-## License
-
-This project is open-source under the **MIT License**.
-
-## Contributing
-
-We welcome contributions! Feel free to fork, create pull requests, or report issues.
-
-## Contact & Community
-
-- [Twitter](https://twitter.com/GreenFrndLabs)
 - [Website](https://www.greenfriendlylabs.com/)
-
----
-
-Together, let's build a sustainable **LUNC** future! 🌿🚀
+- [Twitter](https://twitter.com/GreenFrndLabs)
